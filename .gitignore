@@ -1,0 +1,27 @@
+# ---- 模型权重：326 MB，不进版本库 ----
+weights/
+
+# ---- Python 运行产物 ----
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+
+# ---- 虚拟环境 ----
+.venv/
+venv/
+env/
+
+# ---- 编辑器 ----
+.idea/
+.vscode/
+*.swp
+
+# ---- 环境/密钥 ----
+.env
+.env.*
+*.local
+
+# ---- 压缩包与日志 ----
+*.zip
+*.log
