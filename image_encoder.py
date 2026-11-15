@@ -23,7 +23,14 @@ class MultiHeadAttention:
         In this image model D=768, H=12 and D/H=64. Use reshape/transpose.
         Research the head organization independently. Preserve token order.
         """
-        # TODO-02 contract: [B,N,D] to [B,H,N,D/H].
+        B,N,D=x.shape
+        H=self.heads
+        x=x.reshape(B,N,H,D//H)
+        return x.transpose(0,2,1,3)
+
+
+
+
         # Image model: D=768, H=12, D/H=64.
         raise NotImplementedError('TODO-02: split the feature axis into heads')
 
