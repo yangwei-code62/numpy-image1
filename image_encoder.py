@@ -91,12 +91,17 @@ class ImageEncoder:
         self.projection = weights['visual.proj']  # [768,512], already [in,out]
 
     def patchify(self, images):
-        """TODO-01. [B,3,224,224] -> [B,49,3072].
 
-        Visit patches left to right, then top to bottom. Within a patch, flatten
-        C,H,W in that order. Each 32x32 RGB patch contributes 3*32*32 values.
-        Use reshape/transpose. Do not resize the already-prepared input.
-        """
+
+        B=images.shape[0]
+
+        x=images.reshape(B,3,7,32,7,32)
+        x=x.transpose(0,2,4,1,3,5)
+        return x.reshape(B,49,3072)
+
+
+
+
         # TODO-01: separate patch-grid axes; reorder; flatten.
         # Input [B,3,224,224], return [B,49,3072].
         raise NotImplementedError('TODO-01: turn each image into 49 patch rows')
