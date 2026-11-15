@@ -104,20 +104,19 @@ class ImageEncoder:
 
         # TODO-01: separate patch-grid axes; reorder; flatten.
         # Input [B,3,224,224], return [B,49,3072].
-        raise NotImplementedError('TODO-01: turn each image into 49 patch rows')
 
     def embed(self, images):
         patches = self.patchify(images)  # [B,49,3072]
 
         # TODO-05a: project patches to [B,49,768]. There is no patch bias.
-        raise NotImplementedError('TODO-05a: apply the supplied patch projection')
 
-        # Given: one supplied CLS row per image.
+        patch_tokens = patches @ self.patch_weight.T  # [B,49,3072]@[3072,768] -> [B,49,768]
+
         cls = np.tile(self.cls, (images.shape[0], 1, 1))
 
         # TODO-05b: prepend CLS on the token axis, then add learned positions.
-        # Return [B,50,768]. self.position broadcasts over B.
-        raise NotImplementedError('TODO-05b: CLS, patch rows and positions')
+        x = np.concatenate([cls, patch_tokens], axis=1)  # [B,50,768]
+        return x + self.position  # position [50,768] broadcasts over B
 
     def encode_tokens(self, images):
         """Provided assembly of token input and the 12 blocks; [B,50,768]."""
