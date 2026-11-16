@@ -132,7 +132,7 @@ class ImageEncoder:
 
         # TODO-05b: prepend CLS on the token axis, then add learned positions.
         x = np.concatenate([cls, patch_tokens], axis=1)  # [B,50,768]
-        return x + self.position  
+        return x + self.position
 
     def encode_tokens(self, images):
         """Provided assembly of token input and the 12 blocks; [B,50,768]."""
@@ -144,6 +144,15 @@ class ImageEncoder:
     def __call__(self, images):
         """TODO-06. Return one normalized output token [B,512] per image."""
         tokens = self.encode_tokens(images)
+        cls=tokens[ : ,0, : ] #提取第0行，即cls   #   [B,768]
+
+
+        normalized_cls=self.post_norm(cls)    #     归一化[B,768]
+
+        output=normalized_cls @ self.projection   #     [B,D]@[D,D_out]=[B,D_out]
+
+        output_token=unit_vector(output) #     归一化，把模长缩小成1
+        return output_token       #     输出[B,D_out] per image
 
         # Select CLS, apply post_norm, and project with self.projection.
         # [B,50,768] -> [B,768] -> [B,512]. visual.proj is already [in,out].
