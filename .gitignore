@@ -25,3 +25,11 @@ env/
 # ---- 压缩包与日志 ----
 *.zip
 *.log
+
+# ---- IDE 配置备份（调试解释器路径时临时产生） ----
+.idea_backup_*/
+
+# ---- 系统文件 ----
+Thumbs.db
+desktop.ini
+.DS_Store

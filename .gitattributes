@@ -1,0 +1,7 @@
+# 图片、数据文件按二进制处理，避免 Git 做换行转换导致文件损坏
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.npz   binary
+*.pdf   binary
+*.zip   binary
